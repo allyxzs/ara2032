@@ -1,0 +1,99 @@
+{
+  "sensors": [
+    {
+      "name": "front-door",
+      "kind": "contact",
+      "critical": true
+    },
+    {
+      "name": "smoke-hall",
+      "kind": "smoke",
+      "critical": true
+    },
+    {
+      "name": "temp-living",
+      "kind": "temperature",
+      "critical": false
+    },
+    {
+      "name": "leak-bath",
+      "kind": "water",
+      "critical": true
+    },
+    {
+      "name": "motion-yard",
+      "kind": "motion",
+      "critical": false
+    }
+  ],
+  "rules": [
+    {
+      "name": "Lock at night",
+      "sensor": "front-door",
+      "target": "lock",
+      "effect": "on",
+      "fallback": "keypad code"
+    },
+    {
+      "name": "Smoke alarm",
+      "sensor": "smoke-hall",
+      "target": "alarm",
+      "effect": "on",
+      "fallback": "battery siren"
+    },
+    {
+      "name": "Heat on cold",
+      "sensor": "temp-living",
+      "target": "heater",
+      "effect": "on",
+      "fallback": ""
+    },
+    {
+      "name": "Heat off warm",
+      "sensor": "temp-living",
+      "target": "heater",
+      "effect": "off",
+      "fallback": ""
+    },
+    {
+      "name": "Shut water on leak",
+      "sensor": "leak-bath",
+      "target": "valve",
+      "effect": "off",
+      "fallback": "manual valve"
+    },
+    {
+      "name": "Yard light",
+      "sensor": "motion-yard",
+      "target": "yard-light",
+      "effect": "on",
+      "fallback": "timer"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "Door sensor offline",
+      "offline": [
+        "front-door"
+      ]
+    },
+    {
+      "name": "Smoke + leak offline",
+      "offline": [
+        "smoke-hall",
+        "leak-bath"
+      ]
+    },
+    {
+      "name": "Comfort sensors offline",
+      "offline": [
+        "temp-living",
+        "motion-yard"
+      ]
+    },
+    {
+      "name": "All online",
+      "offline": []
+    }
+  ]
+}
